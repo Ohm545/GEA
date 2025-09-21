@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Roadmap Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: white;
+        }
+
+        /* Hide scrollbar but allow scrolling */
+        body::-webkit-scrollbar {
+            width: 0;
+            background: transparent;
+        }
+
+        body {
+            -ms-overflow-style: none; 
+            scrollbar-width: none; 
+        }
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; left: 80%; top: 30%; animation-delay: 1s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; left: 60%; top: 70%; animation-delay: 2s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 30%; top: 80%; animation-delay: 3s; }
+        .particle:nth-child(5) { width: 4px; height: 4px; left: 90%; top: 10%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Digital Grid Lines */
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            width: 100%;
+            align-items: center;
+        }
+
+        /* Left Side - AI Avatar Section */
+        .ai-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            line-height: 1.2;
+        }
+
+        .hero-tagline {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .ai-avatar {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #FF6F3C, #FF8E53);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            animation: pulse 3s ease-in-out infinite;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+            50% { transform: scale(1.05); box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+        }
+
+        .ai-avatar::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(255,111,60,0.3), rgba(255,142,83,0.3));
+            animation: rotate 8s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ai-face {
+            font-size: 8rem;
+            color: white;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: blink 4s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .ai-greeting {
+            background: rgba(255,255,255,0.95);
+            padding: 20px 30px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            max-width: 350px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-greeting::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 15px solid rgba(255,255,255,0.95);
+        }
+
+        /* Right Side - Input Card */
+        .input-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .input-card {
+            background: rgba(255,255,255,0.98);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .input-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #FF6F3C, #4CAF50, #4A90E2);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .input-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(74,144,226,0.05), transparent);
+            animation: rotate 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .input-subtitle {
+            font-size: 1rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 12px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.1rem;
+            border: 2px solid #e1e5eb;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #4A90E2;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 20px 24px;
+            border-radius: 12px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FF6F3C, #FF8E53);
+            color: white;
+        }
+
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+            z-index: 1;
+        }
+
+        .generate-btn:hover::before {
+            left: 100%;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 111, 60, 0.4);
+        }
+
+        .btn-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 3rem;
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .feature-icon:nth-child(1) { animation-delay: 0s; }
+        .feature-icon:nth-child(2) { animation-delay: 0.5s; }
+        .feature-icon:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-text {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* Roadmap Results */
+        .roadmap-container {
+            display: none;
+            margin-top: 50px;
+            width: 100%;
+            grid-column: 1 / -1;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .roadmap-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .phase {
+            background: rgba(255,255,255,0.95);
+            border-radius: 16px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .phase-header {
+            background: linear-gradient(135deg, #4A90E2, #357ABD);
+            color: white;
+            padding: 20px 30px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .subtopics {
+            padding: 25px 30px;
+        }
+
+        .subtopic {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .subtopic:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .subtopic-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .resources-section {
+            margin-top: 15px;
+        }
+
+        .resource-type {
+            margin-bottom: 20px;
+        }
+
+        .resource-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            color: #4A90E2;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .resource-title svg {
+            margin-right: 8px;
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-item {
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            background: rgba(74, 144, 226, 0.1);
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .resource-item:hover {
+            transform: translateX(5px);
+            background: rgba(74, 144, 226, 0.15);
+        }
+
+        .resource-link {
+            color: #4A90E2;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        .resource-link svg {
+            margin-right: 8px;
+        }
+
+        .channel {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 4px;
+            margin-left: 28px;
+        }
+
+        /* Error Message */
+        .error {
+            display: none;
+            background: rgba(255, 235, 238, 0.9);
+            color: #c62828;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Loader */
+        .loader {
+            display: none;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid #FF6F3C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .loader-text {
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: floatRandom 8s ease-in-out infinite;
+        }
+
+        .floating-1 {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-2 {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-3 {
+            width: 40px;
+            height: 40px;
+            top: 60%;
+            right: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatRandom {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, -15px) rotate(90deg); }
+            50% { transform: translate(-5px, -10px) rotate(180deg); }
+            75% { transform: translate(-10px, 5px) rotate(270deg); }
+        }
+
+        /* Digital Lines */
+        .digital-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            height: 1px;
+            animation: moveLine 4s linear infinite;
+        }
+
+        .line-1 {
+            top: 25%;
+            width: 200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .line-2 {
+            top: 75%;
+            width: 150px;
+            right: -150px;
+            animation-delay: 2s;
+            animation-direction: reverse;
+        }
+
+        @keyframes moveLine {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Loading Animation */
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #FF6F3C;
+            animation: loadingDots 1.4s ease-in-out infinite both;
+        }
+
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes loadingDots {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .ai-avatar {
+                width: 200px;
+                height: 200px;
+            }
+
+            .ai-face {
+                font-size: 5rem;
+            }
+
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .feature-item {
+                min-width: 200px;
+            }
+            
+            .input-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <div class="grid-lines"></div>
+    
+    <div class="digital-lines">
+        <div class="line line-1"></div>
+        <div class="line line-2"></div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="floating-element floating-1"></div>
+    <div class="floating-element floating-2"></div>
+    <div class="floating-element floating-3"></div>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Side - AI Avatar Section -->
+            <div class="ai-section">
+                <h1 class="hero-title">AI Learning Roadmap Generator</h1>
+                <p class="hero-tagline">Your Personalized Learning Mentor – Powered by AI</p>
+                
+                <div class="ai-avatar">
+                    <div class="ai-face">📚</div>
+                </div>
+                
+                <div class="ai-greeting">
+                    <p>👋 Hello! I'm your AI learning mentor. Ready to create your personalized learning roadmap?</p>
+                </div>
+
+                <!-- Features Section -->
+                <div class="features">
+                    <div class="feature-item glass">
+                        <div class="feature-icon">🗺️</div>
+                        <div class="feature-text">Learning Roadmap</div>
+                    </div>
+                    <div class="feature-item glass">
+                        <div class="feature-icon">🎬</div>
+                        <div class="feature-text">Video Resources</div>
+                    </div>
+                    <div class="feature-item glass">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-text">Web Resources</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Input Card -->
+            <div class="input-section">
+                <div class="input-card">
+                    <h2 class="input-title">Generate Your Roadmap</h2>
+                    <p class="input-subtitle">Enter a skill to create a personalized learning path with curated resources</p>
+                    
+                    <div class="input-group">
+                        <input type="text" id="skillInput" placeholder="Enter a skill (e.g., AI Engineer, Web Development, Data Science)">
+                        <button class="generate-btn" id="generateBtn">
+                            <span class="btn-icon">🚀</span>
+                            Generate Roadmap
+                        </button>
+                    </div>
+                    
+                    <div class="error" id="errorMessage"></div>
+                    
+                    <div class="loader" id="loader">
+                        <div class="loader-spinner"></div>
+                        <p class="loader-text">Generating your personalized learning roadmap...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Roadmap Results -->
+            <div class="roadmap-container" id="roadmapContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillInput = document.getElementById('skillInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const loader = document.getElementById('loader');
+            const roadmapContainer = document.getElementById('roadmapContainer');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Add mouse move effect for particles
+            document.addEventListener('mousemove', function(e) {
+                const particles = document.querySelectorAll('.particle');
+                particles.forEach((particle, index) => {
+                    const rect = particle.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+                    
+                    const deltaX = (e.clientX - centerX) * 0.01;
+                    const deltaY = (e.clientY - centerY) * 0.01;
+                    
+                    particle.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+                });
+            });
+            
+            // Add AI avatar interaction
+            document.querySelector('.ai-avatar').addEventListener('click', function() {
+                const greeting = document.querySelector('.ai-greeting p');
+                const messages = [
+                    "👋 Hello! I'm your AI learning mentor. Ready to create your personalized learning roadmap?",
+                    "🚀 Let's build an amazing learning path tailored just for you!",
+                    "💡 I'll help you find the best resources to master your chosen skill!",
+                    "🎯 Together, we'll create a roadmap to achieve your learning goals!",
+                    "✨ Your learning journey starts here. Let's make it amazing!"
+                ];
+                
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                greeting.textContent = randomMessage;
+
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = 'pulse 3s ease-in-out infinite';
+                }, 10);
+            });
+            
+            // Generate roadmap on button click
+            generateBtn.addEventListener('click', generateRoadmap);
+            
+            // Generate roadmap on Enter key
+            skillInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    generateRoadmap();
+                }
+            });
+            
+            async function generateRoadmap() {
+                const skill = skillInput.value.trim();
+                
+                if (!skill) {
+                    showError('Please enter a skill');
+                    return;
+                }
+                
+                // Clear previous results and errors
+                hideError();
+                roadmapContainer.style.display = 'none';
+                loader.style.display = 'block';
+                
+                // Update button state
+                generateBtn.innerHTML = '<div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div> Generating...';
+                generateBtn.disabled = true;
+                
+                try {
+                    console.log('Sending request to backend...');
+                    const response = await fetch('http://localhost:3000/generate-roadmap', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ skill })
+                    });
+                    
+                    console.log('Received response:', response.status);
+                    
+                    if (!response.ok) {
+                        const errorText = await response.text();
+                        console.error('Server error:', errorText);
+                        throw new Error(`Server error: ${response.status} - ${errorText}`);
+                    }
+                    
+                    const roadmap = await response.json();
+                    console.log('Roadmap data received:', roadmap);
+                    displayRoadmap(roadmap, skill);
+                    
+                    // Reset button state
+                    generateBtn.innerHTML = '<span class="btn-icon">🚀</span> Generate Roadmap';
+                    generateBtn.disabled = false;
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    showError('Failed to generate roadmap. Please try again later.');
+                    
+                    // Reset button state on error
+                    generateBtn.innerHTML = '<span class="btn-icon">🚀</span> Generate Roadmap';
+                    generateBtn.disabled = false;
+                } finally {
+                    loader.style.display = 'none';
+                }
+            }
+            
+            function displayRoadmap(roadmap, skill) {
+                roadmapContainer.innerHTML = '';
+                
+                if (!roadmap || roadmap.length === 0) {
+                    showError('No roadmap data received');
+                    return;
+                }
+                
+                // Add title
+                const titleElement = document.createElement('h2');
+                titleElement.className = 'roadmap-title';
+                titleElement.textContent = `Learning Path for ${skill}`;
+                roadmapContainer.appendChild(titleElement);
+                
+                // Create phases
+                roadmap.forEach(phase => {
+                    const phaseElement = document.createElement('div');
+                    phaseElement.className = 'phase';
+                    
+                    const phaseHeader = document.createElement('div');
+                    phaseHeader.className = 'phase-header';
+                    phaseHeader.textContent = phase.phase;
+                    
+                    const subtopicsElement = document.createElement('div');
+                    subtopicsElement.className = 'subtopics';
+                    
+                    phase.subtopics.forEach(subtopic => {
+                        const subtopicElement = document.createElement('div');
+                        subtopicElement.className = 'subtopic';
+                        
+                        const subtopicTitle = document.createElement('h3');
+                        subtopicTitle.className = 'subtopic-title';
+                        subtopicTitle.textContent = subtopic.title;
+                        
+                        const resourcesSection = document.createElement('div');
+                        resourcesSection.className = 'resources-section';
+                        
+                        // Videos
+                        if (subtopic.resources.videos && subtopic.resources.videos.length > 0) {
+                            const videosSection = document.createElement('div');
+                            videosSection.className = 'resource-type';
+                            
+                            const videosTitle = document.createElement('h4');
+                            videosTitle.className = 'resource-title';
+                            videosTitle.innerHTML = `
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M0 5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 4.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 13H2a2 2 0 0 1-2-2V5z"/>
+                                </svg>
+                                Recommended Videos
+                            `;
+                            
+                            const videosList = document.createElement('ul');
+                            videosList.className = 'resource-list';
+                            
+                            subtopic.resources.videos.forEach(video => {
+                                const videoItem = document.createElement('li');
+                                videoItem.className = 'resource-item';
+                                
+                                const videoLink = document.createElement('a');
+                                videoLink.className = 'resource-link';
+                                videoLink.href = video.link;
+                                videoLink.target = '_blank';
+                                videoLink.rel = 'noopener noreferrer';
+                                videoLink.innerHTML = `
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M8 0C3.58 0 0 3.58 0 8s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm0 14.5c-3.59 0-6.5-2.91-6.5-6.5S4.41 1.5 8 1.5s6.5 2.91 6.5 6.5-2.91 6.5-6.5 6.5zM5 8c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3-3-1.34-3-3z"/>
+                                    </svg>
+                                    ${video.title}
+                                `;
+                                
+                                const channel = document.createElement('span');
+                                channel.className = 'channel';
+                                channel.textContent = `By: ${video.channel}`;
+                                
+                                videoItem.appendChild(videoLink);
+                                videoItem.appendChild(channel);
+                                videosList.appendChild(videoItem);
+                            });
+                            
+                            videosSection.appendChild(videosTitle);
+                            videosSection.appendChild(videosList);
+                            resourcesSection.appendChild(videosSection);
+                        }
+                        
+                        // Websites
+                        if (subtopic.resources.websites && subtopic.resources.websites.length > 0) {
+                            const websitesSection = document.createElement('div');
+                            websitesSection.className = 'resource-type';
+                            
+                            const websitesTitle = document.createElement('h4');
+                            websitesTitle.className = 'resource-title';
+                            websitesTitle.innerHTML = `
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M0 2.5A1.5 1.5 0 0 1 1.5 1h11A1.5 1.5 0 0 1 14 2.5v10.528c0 .3-.05.654-.238.972h.738a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 1 1 0v9a1.5 1.5 0 0 1-1.5 1.5H1.497A1.497 1.497 0 0 1 0 13.5v-11zM12 14c.37 0 .654-.211.853-.441.092-.106.147-.279.147-.531V2.5a.5.5 0 0 0-.5-.5h-11a.5.5 0 0 0-.5.5v11c0 .278.223.5.497.5H12z"/>
+                                    <path d="M2 3h10v2H2V3zm0 3h4v3H2V6zm0 4h4v1H2v-1zm0 2h4v1H2v-1zm5-6h2v1H7V6zm3 0h2v1h-2V6zM7 8h2v1H7V8zm3 0h2v1h-2V8zm-3 2h2v1H7v-1zm3 0h2v1h-2v-1zm-3 2h2v1H7v-1zm3 0h2v1h-2v-1z"/>
+                                </svg>
+                                Web Resources
+                            `;
+                            
+                            const websitesList = document.createElement('ul');
+                            websitesList.className = 'resource-list';
+                            
+                            subtopic.resources.websites.forEach(website => {
+                                const websiteItem = document.createElement('li');
+                                websiteItem.className = 'resource-item';
+                                
+                                const websiteLink = document.createElement('a');
+                                websiteLink.className = 'resource-link';
+                                websiteLink.href = website;
+                                websiteLink.target = '_blank';
+                                websiteLink.rel = 'noopener noreferrer';
+                                
+                                // Extract domain name for display
+                                let domain = website;
+                                try {
+                                    domain = new URL(website).hostname;
+                                } catch (e) {
+                                    // If URL parsing fails, use the original URL
+                                    console.warn('Failed to parse URL:', website);
+                                }
+                                
+                                websiteLink.innerHTML = `
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1.002 1.002 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4.018 4.018 0 0 1-.128-1.287z"/>
+                                        <path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243L6.586 4.672z"/>
+                                    </svg>
+                                    ${domain}
+                                `;
+                                
+                                websiteItem.appendChild(websiteLink);
+                                websitesList.appendChild(websiteItem);
+                            });
+                            
+                            websitesSection.appendChild(websitesTitle);
+                            websitesSection.appendChild(websitesList);
+                            resourcesSection.appendChild(websitesSection);
+                        }
+                        
+                        subtopicElement.appendChild(subtopicTitle);
+                        subtopicElement.appendChild(resourcesSection);
+                        subtopicsElement.appendChild(subtopicElement);
+                    });
+                    
+                    phaseElement.appendChild(phaseHeader);
+                    phaseElement.appendChild(subtopicsElement);
+                    roadmapContainer.appendChild(phaseElement);
+                });
+                
+                roadmapContainer.style.display = 'block';
+                
+                // Smooth scroll to results
+                roadmapContainer.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            function showError(message) {
+                errorMessage.textContent = message;
+                errorMessage.style.display = 'block';
+            }
+            
+            function hideError() {
+                errorMessage.style.display = 'none';
+            }
+            
+            // Create dynamic particles
+            function createDynamicParticles() {
+                const particleContainer = document.querySelector('.particles');
+                
+                for (let i = 0; i < 10; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.width = Math.random() * 4 + 2 + 'px';
+                    particle.style.height = particle.style.width;
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 6 + 's';
+                    particle.style.animationDuration = Math.random() * 4 + 4 + 's';
+                    
+                    particleContainer.appendChild(particle);
+                }
+            }
+            
+            // Initialize
+            createDynamicParticles();
+            
+            // Add hover effects to feature items
+            document.querySelectorAll('.feature-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px) scale(1.02)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

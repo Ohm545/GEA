@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Mentor Interview</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a2a3a, #2a3a4a, #3a4a5a);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      padding: 15px 25px;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+      background: linear-gradient(45deg, #ff8a00, #e52e71);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      opacity: 0.8;
+      font-size: 14px;
+    }
+
+    .container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      padding: 15px;
+      gap: 15px;
+    }
+
+    .left-panel {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .avatar-container {
+      height: 65%;
+      position: relative;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .video-container {
+      height: 35%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 15px;
+    }
+
+    .video-placeholder {
+      flex: 1;
+      background: linear-gradient(45deg, #2c3e50, #4ca1af);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .video-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(44, 62, 80, 0.7), rgba(76, 161, 175, 0.7));
+      z-index: 1;
+    }
+
+    .video-placeholder p {
+      position: relative;
+      z-index: 2;
+      font-size: 16px;
+      text-align: center;
+      padding: 0 15px;
+    }
+
+    .video-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .video-btn {
+      background: linear-gradient(45deg, #ff8a00, #e52e71);
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .video-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(229, 46, 113, 0.4);
+    }
+
+    .video-btn:disabled {
+      background: rgba(255, 255, 255, 0.15);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .right-panel {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .chat-header {
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.4);
+      font-weight: 600;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-header::before {
+      content: '💬';
+      font-size: 18px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .message {
+      padding: 12px 16px;
+      border-radius: 12px;
+      max-width: 80%;
+      word-wrap: break-word;
+      position: relative;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.user {
+      background: linear-gradient(45deg, #3498db, #2980b9);
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.mentor {
+      background: linear-gradient(45deg, #2c3e50, #34495e);
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message.rules {
+      background: linear-gradient(45deg, #27ae60, #2ecc71);
+      margin-right: auto;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message-time {
+      font-size: 0.7em;
+      opacity: 0.7;
+      margin-top: 4px;
+      text-align: right;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.4);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      outline: none;
+    }
+
+    .chat-input button {
+      margin-left: 10px;
+      background: linear-gradient(45deg, #ff8a00, #e52e71);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .chat-input button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(229, 46, 113, 0.4);
+    }
+
+    .controls-container {
+      height: 40%;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .control-group {
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .control-group h3 {
+      font-size: 14px;
+      margin-bottom: 15px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-container {
+      margin-bottom: 15px;
+    }
+
+    .slider-container label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .slider-container input {
+      width: 100%;
+      height: 5px;
+      -webkit-appearance: none;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+      outline: none;
+    }
+
+    .slider-container input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff8a00, #e52e71);
+      cursor: pointer;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn.active {
+      background: linear-gradient(45deg, #ff8a00, #e52e71);
+    }
+
+    .loading {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 25px 35px;
+      border-radius: 12px;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .loading-spinner {
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 4px solid #ff8a00;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .error {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      background: rgba(200, 0, 0, 0.7);
+      padding: 25px 35px;
+      border-radius: 12px;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .status {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px 20px;
+      border-radius: 20px;
+      display: none;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .interview-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .interview-btn {
+      background: linear-gradient(45deg, #ff8a00, #e52e71);
+      border: none;
+      color: white;
+      padding: 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .interview-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(229, 46, 113, 0.4);
+    }
+
+    .interview-btn:disabled {
+      background: rgba(255, 255, 255, 0.1);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      transform: scaleX(-1);
+    }
+
+    @media (max-width: 968px) {
+      .container {
+        flex-direction: column;
+      }
+      
+      .left-panel, .right-panel {
+        width: 100%;
+      }
+      
+      .avatar-container {
+        height: 300px;
+      }
+      
+      .video-container {
+        height: 200px;
+      }
+      
+      .controls-container {
+        height: auto;
+        max-height: 300px;
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .rules-list {
+      padding-left: 20px;
+      margin: 10px 0;
+    }
+
+    .rules-list li {
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>👋 Your  Mentor</h1>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="left-panel">
+      <div class="avatar-container">
+        <div class="avatar-view">
+        </div>
+        
+        <div class="loading" id="loading">
+          <div class="loading-spinner"></div>
+          <p>Loading 3D model...</p>
+        </div>
+        
+        <div class="error" id="error" style="display: none;">
+          <p>Failed to load the 3D model.</p>
+          <p>Please check if the file path is correct.</p>
+        </div>
+
+        <div class="status" id="status">Recording...</div>
+      </div>
+      
+      <div class="video-container">
+        <div class="video-placeholder" id="video-placeholder">
+          <p>Video will appear here when started</p>
+        </div>
+        <div class="video-controls">
+          <button class="video-btn" id="startVideo">🎥 Start Video</button>
+          <button class="video-btn" id="stopVideo" disabled>⏹️ Stop Video</button>
+        </div>
+      </div>
+    </div>
+    <div class="right-panel">
+      <div class="chat-container">
+        <div class="chat-header">
+          Skill Test
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="message mentor">
+            <div class="message-text">Welcome to your Skill Test! Please follow these rules:</div>
+            <div class="message-time" id="current-time"></div>
+          </div>
+          <div class="message rules">
+            <div class="message-text">
+              <ol class="rules-list">
+                <li>Click on the start button</li>
+                <li>Listen to the question properly</li>
+                <li>Don't answer the questions in 1-2 lines. Answer the question in proper content to get proper results</li>
+                <li>To record your audio, click on start recording and then for submitting click on stop</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input" style="display: none;">
+          <input type="text" id="message-input" placeholder="Type your message here...">
+          <button id="send-message">Send</button>
+        </div>
+      </div>
+      
+      <div class="controls-container">
+        <div class="control-group">
+          <h3>🎙️ Controls</h3>
+          <div class="interview-controls">
+            <button class="interview-btn" id="startInterview">Start Test</button>
+            <button class="btn" id="recordButton" disabled>🎤 Record Answer</button>
+            <button class="btn" id="stopButton" disabled>⏹️ Stop Recording</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>📷 Camera Controls</h3>
+          <div class="slider-container">
+            <label for="rotationX">Rotation X: <span id="rotationX-value">0</span>°</label>
+            <input type="range" id="rotationX" min="-180" max="180" value="0" step="1">
+          </div>
+          <div class="slider-container">
+            <label for="rotationY">Rotation Y: <span id="rotationY-value">0</span>°</label>
+            <input type="range" id="rotationY" min="-180" max="180" value="0" step="1">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>💡 Lighting</h3>
+          <div class="slider-container">
+            <label for="ambientLight">Ambient Light: <span id="ambientLight-value">1.2</span></label>
+            <input type="range" id="ambientLight" min="0" max="3" value="1.2" step="0.1">
+          </div>
+          <div class="slider-container">
+            <label for="directionalLight">Directional Light: <span id="directionalLight-value">1.5</span></label>
+            <input type="range" id="directionalLight" min="0" max="3" value="1.5" step="0.1">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>🎨 Background</h3>
+          <button class="btn active" id="bg-gradient1">Gradient 1</button>
+          <button class="btn" id="bg-gradient2">Gradient 2</button>
+          <button class="btn" id="bg-solid">Solid Color</button>
+        </div>
+
+        <div class="control-group">
+          <h3>👁️ Eye Animation</h3>
+          <div class="slider-container">
+            <label for="blinkFrequency">Blink Frequency: <span id="blinkFrequency-value">3</span>s</label>
+            <input type="range" id="blinkFrequency" min="1" max="8" value="3" step="0.5">
+          </div>
+          <button class="btn" id="manualBlink">👁️ Manual Blink</button>
+          <button class="btn active" id="autoBlinkToggle">🔄 Auto Blink: ON</button>
+        </div>
+
+        <div class="control-group">
+          <h3>🔄 Reset</h3>
+          <button class="btn" id="reset">Reset All Settings</button>
+        </div>
+        <!-- Add this to the controls container after the interview controls -->
+          <form action = "/results" method = "POST">
+        <div class="control-group">
+  <h3>📊 Results</h3>
+  <button class="btn" id="viewResults" type="submit">📋 View Results</button>
+</div>
+    </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+  <script>
+    // Set current time
+    document.getElementById('current-time').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    const scene = new THREE.Scene();
+    const container = document.querySelector('.avatar-container');
+    const camera = new THREE.PerspectiveCamera(
+      45,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      1000
+    );
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.querySelector('.avatar-view').appendChild(renderer.domElement);
+
+    let ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    scene.add(ambientLight);
+
+    let dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    dirLight.position.set(5, 5, 5);
+    scene.add(dirLight);
+
+    let frontLight = new THREE.DirectionalLight(0xffffff, 0.5);
+    frontLight.position.set(0, 0, 5);
+    scene.add(frontLight);
+
+    let mixer;
+    const clock = new THREE.Clock();
+    let model;
+    let eyeMeshes = []; 
+    let blinkMorphTargets = []; 
+    let isBlinking = false;
+    let autoBlinkEnabled = true;
+    let blinkFrequency = 3; 
+    let nextBlinkTime = 0;
+    let blinkAnimationId = null;
+
+    // Set camera zoom to 1.3 as requested
+    camera.position.set(0, 0, 1.3);
+
+    function createDemoAvatar() {
+      const group = new THREE.Group();
+      
+      const headGeometry = new THREE.SphereGeometry(0.2, 32, 32);
+      const headMaterial = new THREE.MeshPhongMaterial({ color: 0xFFCC99 });
+      const head = new THREE.Mesh(headGeometry, headMaterial);
+      head.position.y = 0.2;
+      group.add(head);
+      
+      const bodyGeometry = new THREE.CylinderGeometry(0.15, 0.2, 0.4, 32);
+      const bodyMaterial = new THREE.MeshPhongMaterial({ color: 0x3366CC });
+      const body = new THREE.Mesh(bodyGeometry, bodyMaterial);
+      body.position.y = -0.2;
+      group.add(body);
+    
+      const eyeGeometry = new THREE.SphereGeometry(0.03, 16, 16);
+      const eyeMaterial = new THREE.MeshPhongMaterial({ 
+        color: 0x000000,
+        shininess: 100,
+        specular: 0x222222
+      });
+      
+      const leftEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+      leftEye.position.set(-0.06, 0.25, 0.18);
+      leftEye.name = 'leftEye';
+      group.add(leftEye);
+      eyeMeshes.push(leftEye);
+      
+      const rightEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+      rightEye.position.set(0.06, 0.25, 0.18);
+      rightEye.name = 'rightEye';
+      group.add(rightEye);
+      eyeMeshes.push(rightEye);
+      
+      const eyelidGeometry = new THREE.SphereGeometry(0.035, 16, 8, 0, Math.PI * 2, 0, Math.PI * 0.5);
+      const eyelidMaterial = new THREE.MeshPhongMaterial({ color: 0xFFCC99 });
+      
+      const leftEyelid = new THREE.Mesh(eyelidGeometry, eyelidMaterial);
+      leftEyelid.position.set(-0.06, 0.25, 0.18);
+      leftEyelid.rotation.x = Math.PI;
+      leftEyelid.name = 'leftEyelid';
+      leftEyelid.visible = false;
+      group.add(leftEyelid);
+      
+      const rightEyelid = new THREE.Mesh(eyelidGeometry, eyelidMaterial);
+      rightEyelid.position.set(0.06, 0.25, 0.18);
+      rightEyelid.rotation.x = Math.PI;
+      rightEyelid.name = 'rightEyelid';
+      rightEyelid.visible = false;
+      group.add(rightEyelid);
+      
+      return group;
+    }
+
+    function setupEyeBlinking() {
+      eyeMeshes.forEach(eye => {
+        eye.userData.originalScale = eye.scale.clone();
+        eye.userData.originalPosition = eye.position.clone();
+      });
+      
+      scheduleNextBlink();
+      
+      console.log('Eye blinking system initialized with', eyeMeshes.length, 'eye meshes');
+    }
+
+    function scheduleNextBlink() {
+      if (!autoBlinkEnabled) return;
+
+      const baseInterval = blinkFrequency * 1000;
+      const variation = baseInterval * 0.3; 
+      const nextInterval = baseInterval + (Math.random() - 0.5) * variation;
+      
+      nextBlinkTime = Date.now() + nextInterval;
+    }
+
+    function performBlink(duration = 150) {
+      if (isBlinking) return;
+      
+      isBlinking = true;
+      const startTime = Date.now();
+      
+      function animateBlink() {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        const easeInOut = progress < 0.5 
+          ? 2 * progress * progress 
+          : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+        
+        let blinkAmount;
+        if (progress < 0.3) {
+          blinkAmount = easeInOut / 0.3;
+        } else if (progress < 0.7) {
+          blinkAmount = 1;
+        } else {
+          blinkAmount = 1 - ((progress - 0.7) / 0.3);
+        }
+        
+        applyBlinkToModel(blinkAmount);
+        
+        if (progress < 1) {
+          blinkAnimationId = requestAnimationFrame(animateBlink);
+        } else {
+          isBlinking = false;
+          blinkAnimationId = null;
+          
+          applyBlinkToModel(0);
+          
+          if (autoBlinkEnabled) {
+            scheduleNextBlink();
+          }
+        }
+      }
+      
+      animateBlink();
+    }
+
+    function applyBlinkToModel(blinkAmount) {
+      if (blinkMorphTargets.length > 0) {
+        blinkMorphTargets.forEach(target => {
+          if (target.mesh && target.mesh.morphTargetInfluences) {
+            target.mesh.morphTargetInfluences[target.index] = blinkAmount;
+          }
+        });
+      }
+      
+      if (eyeMeshes.length > 0) {
+        eyeMeshes.forEach(eye => {
+          if (eye.userData.originalScale) {
+            const scaleY = eye.userData.originalScale.y * (1 - blinkAmount * 0.9);
+            eye.scale.setY(Math.max(scaleY, 0.1));
+    
+            const positionOffset = blinkAmount * 0.01;
+            eye.position.y = eye.userData.originalPosition.y - positionOffset;
+          }
+        });
+        if (model) {
+          model.traverse((child) => {
+            if (child.name && child.name.includes('eyelid')) {
+              child.visible = blinkAmount > 0.5;
+            }
+          });
+        }
+      }
+    }
+
+    const loader = new THREE.GLTFLoader();
+    loader.load(
+      "./models/mentor.glb", 
+      function (gltf) {
+        model = gltf.scene;
+        
+        model.traverse((child) => {
+          if (child.isMesh && child.morphTargetDictionary) {
+            console.log("Morph targets found in:", child.name);
+            console.log(child.morphTargetDictionary);
+          
+            const blinkTargetNames = [
+              'eyeBlinkLeft', 'eyeBlinkRight', 'blinkLeft', 'blinkRight',
+              'blink_L', 'blink_R', 'eye_blink_L', 'eye_blink_R',
+              'EyeBlinkLeft', 'EyeBlinkRight', 'Blink_L', 'Blink_R'
+            ];
+            
+            blinkTargetNames.forEach(targetName => {
+              const index = child.morphTargetDictionary[targetName];
+              if (index !== undefined) {
+                blinkMorphTargets.push({
+                  mesh: child,
+                  index: index,
+                  name: targetName
+                });
+                console.log(`Found blink morph target: ${targetName} at index ${index}`);
+              }
+            });
+          }
+          if (child.isMesh && child.name) {
+            const name = child.name.toLowerCase();
+            if (name.includes('eye') && !name.includes('brow') && !name.includes('lid')) {
+              eyeMeshes.push(child);
+              console.log("Eye mesh found:", child.name);
+            }
+          }
+        });
+        const box = new THREE.Box3().setFromObject(model);
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        
+        const maxDim = Math.max(size.x, size.y, size.z);
+        const scale = 3 / maxDim;
+        model.scale.set(scale, scale, scale);
+        
+        model.position.x = -center.x * scale;
+        model.position.y = -center.y * scale;
+        model.position.z = -center.z * scale;
+        
+        scene.add(model);
+        
+        setupEyeBlinking();
+      
+        mixer = new THREE.AnimationMixer(model);
+        if (gltf.animations.length > 0) {
+          const action = mixer.clipAction(gltf.animations[0]);
+          action.play();
+        }
+        
+        document.getElementById('loading').style.display = 'none';
+      }, 
+      undefined, 
+      function (error) {
+        console.error("Error loading GLB:", error);
+        model = createDemoAvatar();
+        scene.add(model);
+        
+        setupEyeBlinking();
+        
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('error').style.display = 'block';
+      }
+    );
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = clock.getDelta();
+      
+      if (mixer) mixer.update(delta);
+      
+      if (autoBlinkEnabled && !isBlinking && Date.now() >= nextBlinkTime) {
+        performBlink();
+      }
+      
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    const startVideoBtn = document.getElementById('startVideo');
+    const stopVideoBtn = document.getElementById('stopVideo');
+    const videoPlaceholder = document.getElementById('video-placeholder');
+    let localStream = null;
+
+    startVideoBtn.addEventListener('click', async function() {
+      try {
+        localStream = await navig.mediaDevices.getUserMedia({ 
+          video: { width: 640, height: 480 },
+          audio: false 
+        });
+        
+        const videoElement = document.createElement('video');
+        videoElement.srcObject = localStream;
+        videoElement.autoplay = true;
+        videoElement.playsInline = true;
+        videoElement.muted = true;
+        
+        videoPlaceholder.innerHTML = '';
+        videoPlaceholder.appendChild(videoElement);
+        
+        startVideoBtn.disabled = true;
+        stopVideoBtn.disabled = false;
+        
+        // Removed the video call status message from chat
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        videoPlaceholder.innerHTML = '<p>Cannot access camera: ' + error.message + '</p>';
+      }
+    });
+
+    stopVideoBtn.addEventListener('click', function() {
+      if (localStream) {
+        localStream.getTracks().forEach(track => track.stop());
+        localStream = null;
+      }
+      
+      videoPlaceholder.innerHTML = '<p>Video stopped</p>';
+      
+      startVideoBtn.disabled = false;
+      stopVideoBtn.disabled = true;
+      
+      // Removed the video call status message from chat
+    });
+
+    const chatMessages = document.getElementById('chat-messages');
+
+    function addMessage(sender, text) {
+      const messageDiv = document.createElement('div');
+      messageDiv.classList.add('message', sender);
+      
+      const messageText = document.createElement('div');
+      messageText.classList.add('message-text');
+      messageText.textContent = text;
+      
+      const messageTime = document.createElement('div');
+      messageTime.classList.add('message-time');
+      messageTime.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      
+      messageDiv.appendChild(messageText);
+      messageDiv.appendChild(messageTime);
+      
+      chatMessages.appendChild(messageDiv);
+      
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    document.getElementById('rotationX').addEventListener('input', function() {
+      if (model) {
+        model.rotation.x = THREE.MathUtils.degToRad(this.value);
+        document.getElementById('rotationX-value').textContent = this.value;
+      }
+    });
+    
+    document.getElementById('rotationY').addEventListener('input', function() {
+      if (model) {
+        model.rotation.y = THREE.MathUtils.degToRad(this.value);
+        document.getElementById('rotationY-value').textContent = this.value;
+      }
+    });
+    
+    document.getElementById('ambientLight').addEventListener('input', function() {
+      ambientLight.intensity = this.value;
+      document.getElementById('ambientLight-value').textContent = this.value;
+    });
+    
+    document.getElementById('directionalLight').addEventListener('input', function() {
+      dirLight.intensity = this.value;
+      document.getElementById('directionalLight-value').textContent = this.value;
+    });
+
+    document.getElementById('blinkFrequency').addEventListener('input', function() {
+      blinkFrequency = parseFloat(this.value);
+      document.getElementById('blinkFrequency-value').textContent = this.value;
+     
+      if (autoBlinkEnabled) {
+        scheduleNextBlink();
+      }
+    });
+
+    document.getElementById('manualBlink').addEventListener('click', function() {
+      performBlink();
+    });
+
+    document.getElementById('autoBlinkToggle').addEventListener('click', function() {
+      autoBlinkEnabled = !autoBlinkEnabled;
+      this.textContent = autoBlinkEnabled ? '🔄 Auto Blink: ON' : '🔄 Auto Blink: OFF';
+      this.classList.toggle('active', autoBlinkEnabled);
+      
+      if (autoBlinkEnabled) {
+        scheduleNextBlink();
+      }
+    });
+    
+    document.getElementById('bg-gradient1').addEventListener('click', function() {
+      setActiveButton(this);
+      document.body.style.background = 'linear-gradient(135deg, #1a2a3a, #2a3a4a, #3a4a5a)';
+    });
+    
+    document.getElementById('bg-gradient2').addEventListener('click', function() {
+      setActiveButton(this);
+      document.body.style.background = 'linear-gradient(135deg, #2c3e50, #4ca1af)';
+    });
+    
+    document.getElementById('bg-solid').addEventListener('click', function() {
+      setActiveButton(this);
+      document.body.style.background = '#2c3e50';
+    });
+    
+    document.getElementById('reset').addEventListener('click', function() {
+      if (model) {
+        model.rotation.x = 0;
+        model.rotation.y = 0;
+        document.getElementById('rotationX').value = 0;
+        document.getElementById('rotationY').value = 0;
+        document.getElementById('rotationX-value').textContent = '0';
+        document.getElementById('rotationY-value').textContent = '0';
+      }
+      
+      // Reset camera to 1.3 zoom as requested
+      camera.position.set(0, 0, 1.3);
+      
+      ambientLight.intensity = 1.2;
+      document.getElementById('ambientLight').value = 1.2;
+      document.getElementById('ambientLight-value').textContent = '1.2';
+      
+      dirLight.intensity = 1.5;
+      document.getElementById('directionalLight').value = 1.5;
+      document.getElementById('directionalLight-value').textContent = '1.5';
+
+      blinkFrequency = 3;
+      document.getElementById('blinkFrequency').value = 3;
+      document.getElementById('blinkFrequency-value').textContent = '3';
+      
+      autoBlinkEnabled = true;
+      document.getElementById('autoBlinkToggle').textContent = '🔄 Auto Blink: ON';
+      document.getElementById('autoBlinkToggle').classList.add('active');
+      scheduleNextBlink();
+      
+      document.getElementById('bg-gradient1').click();
+    });
+    
+    function setActiveButton(button) {
+      const buttons = button.parentElement.querySelectorAll('.btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+    }
+    
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    document.getElementById('bg-gradient1').click();
+
+    let mediaRecorder;
+    let audioChunks = [];
+    const recordButton = document.getElementById('recordButton');
+    const stopButton = document.getElementById('stopButton');
+    const startInterviewBtn = document.getElementById('startInterview');
+    const statusElement = document.getElementById('status');
+    let interviewStarted = false;
+
+    recordButton.addEventListener('click', startRecording);
+    stopButton.addEventListener('click', stopRecording);
+    startInterviewBtn.addEventListener('click', startInterview);
+
+    async function startInterview() {
+      try {
+        statusElement.textContent = "Starting interview...";
+        statusElement.style.display = "block";
+        
+        startInterviewBtn.disabled = true;
+        
+        const response = await fetch('/start');
+        if (!response.ok) {
+          throw new Error(`Server responded with ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('Interview started:', data);
+        
+        // Play the first question
+        playResponseAudio(data.audioUrl);
+        
+        // Enable recording button
+        recordButton.disabled = false;
+        interviewStarted = true;
+        
+        statusElement.style.display = "none";
+        
+      } catch (error) {
+        console.error('Error starting interview:', error);
+        statusElement.textContent = "Error: " + error.message;
+        
+        setTimeout(() => {
+          statusElement.style.display = "none";
+        }, 3000);
+      }
+    }
+
+    async function startRecording() {
+      try {
+        statusElement.textContent = "Recording...";
+        statusElement.style.display = "block";
+        
+        recordButton.disabled = true;
+        stopButton.disabled = false;
+        
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+
+        mediaRecorder.ondataavailable = event => {
+          audioChunks.push(event.data);
+        };
+
+        mediaRecorder.onstop = async () => {
+          const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+          await sendAudioToBackend(audioBlob);
+        };
+
+        mediaRecorder.start();
+      } catch (error) {
+        console.error('Error starting recording:', error);
+        statusElement.textContent = "Error: " + error.message;
+        recordButton.disabled = false;
+        stopButton.disabled = true;
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        statusElement.textContent = "Processing...";
+        
+        mediaRecorder.stream.getTracks().forEach(track => track.stop());
+        
+        recordButton.disabled = false;
+        stopButton.disabled = true;
+      }
+    }
+
+    function playResponseAudio(audioUrl) {
+      // Create an audio element with crossOrigin set to anonymous
+      const audio = new Audio();
+      audio.crossOrigin = "anonymous";
+      audio.src = audioUrl;
+      
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      
+      // Create a gain node to control volume
+      const gainNode = audioContext.createGain();
+      gainNode.gain.value = 1.0;
+      
+      // Create analyser for mouth animation
+      const analyser = audioContext.createAnalyser();
+      analyser.fftSize = 256;
+      
+      // Create source from audio element
+      let source = null;
+      
+      audio.onplay = () => {
+        if (audioContext.state === 'suspended') {
+          audioContext.resume();
+        }
+        
+        // Create new source each time audio plays
+        source = audioContext.createMediaElementSource(audio);
+        source.connect(analyser);
+        analyser.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        animateMouth();
+      };
+      
+      const dataArray = new Uint8Array(analyser.frequencyBinCount);
+      
+      function animateMouth() {
+        if (audio.paused || audio.ended) {
+          if (model) {
+            resetMouthPosition();
+          }
+          return;
+        }
+        
+        analyser.getByteFrequencyData(dataArray);
+        
+        let sum = 0;
+        for (let i = 0; i < dataArray.length; i++) {
+          sum += dataArray[i];
+        }
+        const average = sum / dataArray.length;
+        
+        const mouthOpenValue = Math.min(average / 100, 1);
+      
+        if (model) {
+          updateMouthPosition(mouthOpenValue);
+        }
+        
+        requestAnimationFrame(animateMouth);
+      }
+      
+      function resetMouthPosition() {
+        model.traverse((child) => {
+          if (child.isMesh && child.morphTargetInfluences) {
+            const mouthOpenIndex = child.morphTargetDictionary ? child.morphTargetDictionary['mouthOpen'] : undefined;
+            if (mouthOpenIndex !== undefined) {
+              child.morphTargetInfluences[mouthOpenIndex] = 0;
+            }
+          }
+        });
+      }
+      
+      function updateMouthPosition(mouthOpenValue) {
+        model.traverse((child) => {
+          if (child.isMesh && child.morphTargetInfluences) {
+            const mouthOpenIndex = child.morphTargetDictionary ? child.morphTargetDictionary['mouthOpen'] : undefined;
+            if (mouthOpenIndex !== undefined) {
+              child.morphTargetInfluences[mouthOpenIndex] = mouthOpenValue;
+            }
+          }
+        });
+      }
+      
+      // Handle audio errors
+      audio.onerror = (e) => {
+        console.error('Audio error:', e);
+        // Fallback: Use text-to-speech if audio fails
+        const fallbackText = "I'm having trouble playing audio. Please check your connection.";
+        addMessage('mentor', fallbackText);
+      };
+      
+      // Play the audio
+      audio.play().catch(error => {
+        console.error('Error playing audio:', error);
+        // Fallback to text display if audio fails
+        const fallbackText = "I'm having trouble playing audio. Please check your connection.";
+        addMessage('mentor', fallbackText);
+      });
+    }
+
+    // Alternative approach: Proxy audio through your server
+    async function playResponseAudioProxy(audioUrl) {
+      try {
+        // Fetch audio through your server to avoid CORS issues
+        const response = await fetch('/proxy-audio', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ audioUrl })
+        });
+        
+        if (!response.ok) {
+          throw new Error('Failed to fetch audio');
+        }
+        
+        const blob = await response.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        
+        const audio = new Audio(objectUrl);
+        
+        // Rest of your audio handling code...
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioContext.createMediaElementSource(audio);
+        const analyser = audioContext.createAnalyser();
+        
+        analyser.fftSize = 256;
+        source.connect(analyser);
+        analyser.connect(audioContext.destination);
+        
+        const dataArray = new Uint8Array(analyser.frequencyBinCount);
+        
+        function animateMouth() {
+          if (audio.paused || audio.ended) {
+            if (model) {
+              model.traverse((child) => {
+                if (child.isMesh && child.morphTargetInfluences) {
+                  const mouthOpenIndex = child.morphTargetDictionary ? child.morphTargetDictionary['mouthOpen'] : undefined;
+                  if (mouthOpenIndex !== undefined) {
+                    child.morphTargetInfluences[mouthOpenIndex] = 0;
+                  }
+                }
+              });
+            }
+            return;
+          }
+          
+          analyser.getByteFrequencyData(dataArray);
+          
+          let sum = 0;
+          for (let i = 0; i < dataArray.length; i++) {
+            sum += dataArray[i];
+          }
+          const average = sum / dataArray.length;
+          
+          const mouthOpenValue = Math.min(average / 100, 1);
+        
+          if (model) {
+            model.traverse((child) => {
+              if (child.isMesh && child.morphTargetInfluences) {
+                const mouthOpenIndex = child.morphTargetDictionary ? child.morphTargetDictionary['mouthOpen'] : undefined;
+                if (mouthOpenIndex !== undefined) {
+                  child.morphTargetInfluences[mouthOpenIndex] = mouthOpenValue;
+                }
+              }
+            });
+          }
+          
+          requestAnimationFrame(animateMouth);
+        }
+        
+        audio.onplay = () => {
+          if (audioContext.state === 'suspended') {
+            audioContext.resume();
+          }
+          animateMouth();
+        };
+        
+        audio.play().catch(error => {
+          console.error('Error playing audio:', error);
+        });
+        
+      } catch (error) {
+        console.error('Error proxying audio:', error);
+        const fallbackText = "I'm having trouble playing audio. Please check your connection.";
+        addMessage('mentor', fallbackText);
+      }
+    }
+    </script>
+</body>
+</html>

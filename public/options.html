@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Mentor - Choose Your Path</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Hide scrollbar but allow scrolling */
+        body::-webkit-scrollbar {
+            width: 0;
+            background: transparent;
+        }
+
+        body {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Animated Background Particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { width: 4px; height: 4px; left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { width: 6px; height: 6px; left: 80%; top: 30%; animation-delay: 1s; }
+        .particle:nth-child(3) { width: 3px; height: 3px; left: 60%; top: 70%; animation-delay: 2s; }
+        .particle:nth-child(4) { width: 5px; height: 5px; left: 30%; top: 80%; animation-delay: 3s; }
+        .particle:nth-child(5) { width: 4px; height: 4px; left: 90%; top: 10%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Digital Grid Lines */
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            width: 100%;
+            align-items: center;
+        }
+
+        /* Left Side - AI Avatar Section */
+        .ai-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            line-height: 1.2;
+        }
+
+        .hero-tagline {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .ai-avatar {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #FF6F3C, #FF8E53);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            animation: pulse 3s ease-in-out infinite;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+            50% { transform: scale(1.05); box-shadow: 0 25px 50px rgba(0,0,0,0.3); }
+        }
+
+        .ai-avatar::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(255,111,60,0.3), rgba(255,142,83,0.3));
+            animation: rotate 8s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ai-face {
+            font-size: 8rem;
+            color: white;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: blink 4s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .ai-greeting {
+            background: rgba(255,255,255,0.95);
+            padding: 20px 30px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            color: #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            max-width: 350px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-greeting::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 15px solid rgba(255,255,255,0.95);
+        }
+
+        /* Right Side - Path Selection Card */
+        .path-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .path-card {
+            background: rgba(255,255,255,0.98);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: fadeIn 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .path-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #FF6F3C, #4CAF50, #4A90E2);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .path-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(74,144,226,0.05), transparent);
+            animation: rotate 6s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .path-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .path-subtitle {
+            font-size: 1rem;
+            color: #666;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .path-options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .path-btn {
+            width: 100%;
+            padding: 20px 24px;
+            border-radius: 12px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .path-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+            z-index: 1;
+        }
+
+        .path-btn:hover::before {
+            left: 100%;
+        }
+
+        .skill-test-btn {
+            background: linear-gradient(135deg, #FF6F3C, #FF8E53);
+            color: white;
+        }
+
+        .skill-test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 111, 60, 0.4);
+        }
+
+        .goal-btn {
+            background: linear-gradient(135deg, #4CAF50, #45A049);
+            color: white;
+        }
+
+        .goal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 3rem;
+            gap: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .feature-icon:nth-child(1) { animation-delay: 0s; }
+        .feature-icon:nth-child(2) { animation-delay: 0.5s; }
+        .feature-icon:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-text {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: floatRandom 8s ease-in-out infinite;
+        }
+
+        .floating-1 {
+            width: 80px;
+            height: 80px;
+            top: 15%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-2 {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-3 {
+            width: 40px;
+            height: 40px;
+            top: 60%;
+            right: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatRandom {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, -15px) rotate(90deg); }
+            50% { transform: translate(-5px, -10px) rotate(180deg); }
+            75% { transform: translate(-10px, 5px) rotate(270deg); }
+        }
+
+        /* Digital Lines */
+        .digital-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            height: 1px;
+            animation: moveLine 4s linear infinite;
+        }
+
+        .line-1 {
+            top: 25%;
+            width: 200px;
+            left: -200px;
+            animation-delay: 0s;
+        }
+
+        .line-2 {
+            top: 75%;
+            width: 150px;
+            right: -150px;
+            animation-delay: 2s;
+            animation-direction: reverse;
+        }
+
+        @keyframes moveLine {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 200px)); }
+        }
+
+        /* Loading Animation */
+        .loading-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #FF6F3C;
+            animation: loadingDots 1.4s ease-in-out infinite both;
+        }
+
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes loadingDots {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Success Animation */
+        .success-checkmark {
+            display: none;
+            color: #4CAF50;
+            font-size: 1.2rem;
+            margin-left: 8px;
+            animation: checkmark 0.5s ease-in-out;
+        }
+
+        @keyframes checkmark {
+            0% { transform: scale(0) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        /* Glassmorphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* 24x7 Mentor Support Button */
+        .mentor-support-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #FF6F3C, #FF8E53);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mentor-support-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(255, 111, 60, 0.4);
+        }
+
+        /* Mentor Support Chat Interface */
+        .mentor-chat {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 320px;
+            height: 400px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #4A90E2, #357ABD);
+            color: white;
+            padding: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            padding: 10px 14px;
+            border-radius: 18px;
+            max-width: 80%;
+            font-size: 0.9rem;
+        }
+
+        .user-message {
+            background: #E3F2FD;
+            align-self: flex-end;
+        }
+
+        .mentor-message {
+            background: #F5F5F5;
+            align-self: flex-start;
+        }
+
+        .chat-audio {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            gap: 10px;
+        }
+
+        .record-btn {
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .record-btn:hover {
+            background: #357ABD;
+            transform: scale(1.05);
+        }
+
+        .record-btn.recording {
+            background: #FF6F3C;
+            animation: pulse 1.5s infinite;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .ai-avatar {
+                width: 200px;
+                height: 200px;
+            }
+
+            .ai-face {
+                font-size: 5rem;
+            }
+
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .feature-item {
+                min-width: 200px;
+            }
+
+            .mentor-chat {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+    
+    <div class="grid-lines"></div>
+    
+    <div class="digital-lines">
+        <div class="line line-1"></div>
+        <div class="line line-2"></div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="floating-element floating-1"></div>
+    <div class="floating-element floating-2"></div>
+    <div class="floating-element floating-3"></div>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Side - AI Avatar & Hero -->
+            <div class="ai-section">
+                <h1 class="hero-title">AI Career Mentor</h1>
+                <p class="hero-tagline">Your Personalized Career Mentor – Powered by AI</p>
+                
+                <div class="ai-avatar">
+                    <div class="ai-face">🤖</div>
+                </div>
+                
+                <div class="ai-greeting">
+                    <p>👋 Hello! I'm your AI career mentor. Ready to discover your perfect career path and unlock your potential?</p>
+                </div>
+
+                <!-- Features Section -->
+                <div class="features">
+                    <div class="feature-item glass">
+                        <div class="feature-icon">🗺️</div>
+                        <div class="feature-text">Career Roadmap</div>
+                    </div>
+                    <div class="feature-item glass">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-text">Skill Building</div>
+                    </div>
+                    <div class="feature-item glass">
+                        <div class="feature-icon">🏆</div>
+                        <div class="feature-text">Achievement Tracking</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Path Selection Card -->
+            <div class="path-section">
+                <div class="path-card">
+                    <h2 class="path-title">Choose Your Path</h2>
+                    <p class="path-subtitle">Select the option that best describes where you are in your career journey</p>
+                    
+                    <div class="path-options">
+                        <button class="path-btn skill-test-btn" id="skillTestBtn">
+                            <span class="btn-icon">🔍</span>
+                            Have a skill test
+                            <span class="success-checkmark">✓</span>
+                        </button>
+                        
+                        <button class="path-btn goal-btn" id="goalBtn">
+                            <span class="btn-icon">🎯</span>
+                            You already know your Goal
+                            <span class="success-checkmark">✓</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 24x7 Mentor Support Button -->
+    <button class="mentor-support-btn" id="mentorSupportBtn">
+        <span>24x7 Mentor Support</span>
+        <span>💬</span>
+    </button>
+
+    <!-- Mentor Support Chat Interface -->
+    <div class="mentor-chat" id="mentorChat">
+        <div class="chat-header">
+            <span>AI Mentor Support</span>
+            <button class="chat-close" id="chatClose">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message mentor-message">
+                Hi there! I'm your AI mentor. How can I help you today?
+            </div>
+        </div>
+        <div class="chat-audio">
+            <button class="record-btn" id="recordBtn">
+                🎤
+            </button>
+            <audio id="responseAudio" class="audio-player" controls></audio>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('mousemove', function(e) {
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach((particle, index) => {
+                const rect = particle.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                const deltaX = (e.clientX - centerX) * 0.01;
+                const deltaY = (e.clientY - centerY) * 0.01;
+                
+                particle.style.transform = `translate(${deltaX}px, ${deltaY}px)`;
+            });
+        });
+
+        const skillTestBtn = document.getElementById('skillTestBtn');
+        const goalBtn = document.getElementById('goalBtn');
+        const mentorSupportBtn = document.getElementById('mentorSupportBtn');
+        const mentorChat = document.getElementById('mentorChat');
+        const chatClose = document.getElementById('chatClose');
+        const chatMessages = document.getElementById('chatMessages');
+        const recordBtn = document.getElementById('recordBtn');
+        const responseAudio = document.getElementById('responseAudio');
+
+        // 24x7 Mentor Support functionality
+        mentorSupportBtn.addEventListener('click', function() {
+            mentorChat.style.display = 'flex';
+        });
+
+        chatClose.addEventListener('click', function() {
+            mentorChat.style.display = 'none';
+        });
+
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+
+        // Function to start recording
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream, { mimeType: 'audio/webm' });
+                
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                };
+                
+                mediaRecorder.onstop = async () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    await sendAudioToMentor(audioBlob);
+                    audioChunks = [];
+                };
+                
+                mediaRecorder.start();
+                isRecording = true;
+                recordBtn.classList.add('recording');
+            } catch (error) {
+                console.error('Error accessing microphone:', error);
+                alert('Could not access your microphone. Please check permissions.');
+            }
+        }
+
+        // Function to stop recording
+        function stopRecording() {
+            if (mediaRecorder && isRecording) {
+                mediaRecorder.stop();
+                isRecording = false;
+                recordBtn.classList.remove('recording');
+                
+                // Stop all audio tracks
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            }
+        }
+
+        // Toggle recording on button click
+        recordBtn.addEventListener('click', function() {
+            if (isRecording) {
+                stopRecording();
+            } else {
+                startRecording();
+            }
+        });
+
+        // Function to send audio to mentor backend
+        async function sendAudioToMentor(audioBlob) {
+            try {
+                // Add user message to chat
+                addMessageToChat("User", "Sending question...");
+                
+                const formData = new FormData();
+                formData.append('audio', audioBlob, 'question.webm');
+                
+                const response = await fetch('/ask247', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                
+                const audioBlobResponse = await response.blob();
+                const audioUrl = URL.createObjectURL(audioBlobResponse);
+                
+                // Play the response audio
+                responseAudio.src = audioUrl;
+                
+                // Add mentor message to chat
+                addMessageToChat("Mentor", "Here's my response to your question");
+                
+            } catch (error) {
+                console.error('Error sending audio to mentor:', error);
+                addMessageToChat("System", "Sorry, there was an error processing your request. Please try again.");
+            }
+        }
+
+        // Function to add message to chat
+        function addMessageToChat(sender, message) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message');
+            messageElement.classList.add(sender === 'User' ? 'user-message' : 'mentor-message');
+            messageElement.textContent = message;
+            
+            chatMessages.appendChild(messageElement);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Function to send user selection to backend
+        async function sendUserSelection(option) {
+            try {
+                // Get user email from localStorage
+                const userEmail = localStorage.getItem('userEmail');
+                
+                if (!userEmail) {
+                    console.error('No user email found in localStorage');
+                    return false;
+                }
+                
+                // Send data to backend
+                const response = await fetch('/api/user/selection', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: userEmail,
+                        option: option
+                    })
+                });
+                
+                const data = await response.json();
+                return data.success;
+            } catch (error) {
+                console.error('Error sending user selection:', error);
+                return false;
+            }
+        }
+
+        skillTestBtn.addEventListener('click', async function() {
+            const btn = this;
+            const checkmark = btn.querySelector('.success-checkmark');
+            
+            btn.style.background = 'linear-gradient(135deg, #E55A2B, #FF6F3C)';
+            btn.innerHTML = '<div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div> Preparing your skill assessment...';
+            btn.disabled = true;
+            
+            // Send selection to backend
+            const success = await sendUserSelection('skill test');
+            
+            if (success) {
+                setTimeout(() => {
+                    btn.innerHTML = 'Skill test ready! <span class="success-checkmark">✓</span>';
+                    btn.querySelector('.success-checkmark').style.display = 'inline';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index1.html'; 
+                    }, 1500);
+                }, 1000);
+            } else {
+                btn.innerHTML = 'Error! Try Again';
+                btn.style.background = '#f44336';
+                setTimeout(() => {
+                    btn.innerHTML = '<span class="btn-icon">🔍</span> Have a skill test';
+                    btn.style.background = 'linear-gradient(135deg, #FF6F3C, #FF8E53)';
+                    btn.disabled = false;
+                }, 2000);
+            }
+        });
+
+        goalBtn.addEventListener('click', async function() {
+            const btn = this;
+            const checkmark = btn.querySelector('.success-checkmark');
+            
+            btn.style.background = 'linear-gradient(135deg, #3D8C40, #4CAF50)';
+            btn.innerHTML = '<div class="loading-dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div> Getting things ready...';
+            btn.disabled = true;
+            
+            // Send selection to backend
+            const success = await sendUserSelection('goal');
+            
+            if (success) {
+                setTimeout(() => {
+                    btn.innerHTML = 'Goal setup complete! <span class="success-checkmark">✓</span>';
+                    btn.querySelector('.success-checkmark').style.display = 'inline';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'videoyt.html';
+                    }, 1500);
+                }, 1000);
+            } else {
+                btn.innerHTML = 'Error! Try Again';
+                btn.style.background = '#f44336';
+                setTimeout(() => {
+                    btn.innerHTML = '<span class="btn-icon">🎯</span> You already know your Goal';
+                    btn.style.background = 'linear-gradient(135deg, #4CAF50, #45A049)';
+                    btn.disabled = false;
+                }, 2000);
+            }
+        });
+
+        // Check if user is logged in (has email in localStorage)
+        window.addEventListener('load', function() {
+            const userEmail = localStorage.getItem('userEmail');
+            console.log(userEmail);
+            if (!userEmail) {
+                // Redirect to login page if not logged in
+                window.location.href = 'index.html';
+            }
+        });
+
+        document.querySelector('.ai-avatar').addEventListener('click', function() {
+            const greeting = document.querySelector('.ai-greeting p');
+            const messages = [
+                "👋 Hello! I'm your AI career mentor. Ready to discover your perfect career path and unlock your potential?",
+                "🚀 Let's explore exciting career opportunities tailored just for you!",
+                "💡 I'm here to help you identify your strengths and find your dream job!",
+                "🎯 Together, we'll create a personalized roadmap to your success!",
+                "✨ Your future starts here. Let's make it amazing!"
+            ];
+            
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            greeting.textContent = randomMessage;
+
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = 'pulse 3s ease-in-out infinite';
+            }, 10);
+        });
+        document.documentElement.style.scrollBehavior = 'smooth';
+        function createDynamicParticles() {
+            const particleContainer = document.querySelector('.particles');
+            
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = Math.random() * 4 + 4 + 's';
+                
+                particleContainer.appendChild(particle);
+            }
+        }
+        window.addEventListener('load', createDynamicParticles);
+        document.querySelectorAll('.feature-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+        setTimeout(() => {
+            const tagline = document.querySelector('.hero-tagline');
+            const originalText = tagline.textContent;
+            typeWriter(tagline, originalText, 30);
+        }, 1000);
+    </script>
+</body>
+</html>
