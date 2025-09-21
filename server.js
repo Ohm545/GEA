@@ -70,7 +70,7 @@ const oAuth2Client = new OAuth2Client(
 // Gemini AI initialization
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-const sttClient = new SpeechClient({
+const sttClient = new speech.SpeechClient({
   projectId: process.env.TTS_PROJECT_ID,
   credentials: {
     client_email: process.env.TTS_CLIENT_EMAIL,
